@@ -4,6 +4,8 @@ export const AuthMessages = {
     USER_NOT_FOUND: "User not found",
     INVALID_CREDENTIALS: "Invalid credentials",
     EMAIL_ALREADY_EXISTS: "Email already registered",
+    NOT_AUTHORIZED: "You are not authorized to access this resource",
+    AUTHENDICATION_REQUIED: "Authentication required"
     
 } 
 
@@ -18,6 +20,7 @@ export const StudentMessages = {
     STUDENT_NOT_FOUND : 'Student not found',
     STUDENT_RETRIEVED_SUCCESS: "Student profile retrieved successfully",
     STUDENT_DETAILS_MISSING : "Student details missing",
+    STUDENT_RETRIEVED : "Students retrieved successfully"
 
 }
 

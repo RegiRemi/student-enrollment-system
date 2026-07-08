@@ -14,13 +14,20 @@ class StudentService {
         return student;
     }
 
-    async getStudentById(id: string) {
-        const student = await studentRepository.findById(id);
+    async getStudentById(studentId: string) {
+        const student = await studentRepository.findByStudentId(studentId);
         if (!student) {
-            throw new ApiError(HttpStatus.NOT_FOUND, StudentMessages.STUDENT_NOT_FOUND
-            );
+            throw new ApiError(HttpStatus.NOT_FOUND, StudentMessages.STUDENT_NOT_FOUND);
         }
         return student;
+
+    }
+
+
+    async getStudents(page: number,limit: number) {
+        const skip = (page - 1) * limit;
+        return studentRepository.findAll(skip,limit);
+
     }
 }
 

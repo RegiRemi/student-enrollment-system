@@ -7,7 +7,13 @@ export class StudentRepository {
         return await StudentModel.findOne({userId}).populate("userId");
     }
 
-    async findById(studentId:string){
-        return await StudentModel.findById(studentId).populate("userId");
+    async findByStudentId(studentId:string){
+        return StudentModel.findOne({studentId}).populate("userId","name email role");
+    }
+
+    async findAll(skip:number, limit:number){
+        return StudentModel.find().skip(skip).limit(limit).populate("userId","name email role");
     }
 }
+
+
