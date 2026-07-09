@@ -25,9 +25,10 @@ export const StudentMessages = {
 }
 
 export const LeactureMessages = {
-    L_PROFILE_NOT_FOUND : "L profile not found",
-    L_NOT_FOUND : 'L not found',
-    L_RETRIEVED_SUCCESS: "L profile retrieved successfully",
-    L_DETAILS_MISSING : "L details missing",
-    
+    LECTURE_PROFILE_NOT_FOUND : "Lecture profile not found",
+    LECTURE_NOT_FOUND : 'Lecture not found',
+    LECTURE_RETRIEVED_SUCCESS: "Lecture profile retrieved successfully",
+    LECTURE_DETAILS_MISSING : "Lecture details missing",
+    LECTURE_NO_COURSES : "No courses found for leacture",
+    LECTURE_COURSE_RETRIEVED: "Teaching courses retrieved",
 }

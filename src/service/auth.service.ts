@@ -38,7 +38,7 @@ export class AuthService {
 
         if (role === UserRole.LECTURER) {
             if (!employeeId || !department) {
-                throw new ApiError(HttpStatus.BAD_REQUEST, LeactureMessages.L_DETAILS_MISSING);
+                throw new ApiError(HttpStatus.BAD_REQUEST, LeactureMessages.LECTURE_DETAILS_MISSING);
             }
             await LecturerModel.create({
                 userId: user._id,
