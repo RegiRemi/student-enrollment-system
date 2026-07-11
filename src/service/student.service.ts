@@ -1,13 +1,12 @@
-import { StudentRepository } from "../reporsitory/student.reporsitory";
+import StudentRepository  from "../reporsitory/student.reporsitory";
 import { ApiError } from "../utils/apiError";
 import { HttpStatus } from "../common/httpStatus";
 import { StudentMessages } from "../common/messages";
 
-const studentRepository = new StudentRepository()
 class StudentService {
 
     async getStudentProfile(userId: string) {
-        const student = await studentRepository.findByUserId(userId);
+        const student = await StudentRepository.findByUserId(userId);
         if (!student) {
             throw new ApiError(HttpStatus.NOT_FOUND, StudentMessages.STUDENT_PROFILE_NOT_FOUND);
         }
@@ -15,7 +14,7 @@ class StudentService {
     }
 
     async getStudentById(studentId: string) {
-        const student = await studentRepository.findByStudentId(studentId);
+        const student = await StudentRepository.findByStudentId(studentId);
         if (!student) {
             throw new ApiError(HttpStatus.NOT_FOUND, StudentMessages.STUDENT_NOT_FOUND);
         }
@@ -26,7 +25,7 @@ class StudentService {
 
     async getStudents(page: number,limit: number) {
         const skip = (page - 1) * limit;
-        return studentRepository.findAll(skip,limit);
+        return StudentRepository.findAll(skip,limit);
 
     }
 }

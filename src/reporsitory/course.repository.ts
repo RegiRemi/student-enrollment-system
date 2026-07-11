@@ -1,6 +1,6 @@
 import CourseModel from "../model/course";
 
-export class CourseRepository {
+class CourseRepository {
 
 
     async create(data: any) {
@@ -8,7 +8,7 @@ export class CourseRepository {
     }
 
     async findAll(skip: number, limit: number) {
-        return CourseModel.find().skip(skip).limit(limit).populate("lecturerId" , " department")
+        return CourseModel.find().skip(skip).limit(limit).populate("lecturerId", " department")
     }
 
     async findById(id: string) {
@@ -31,4 +31,31 @@ export class CourseRepository {
         return CourseModel.findByIdAndDelete(id);
     }
 
+
+    async decreaseSeat(courseId: string) {
+        return CourseModel.findByIdAndUpdate(courseId,
+            {
+                $inc: {
+                    availableSeats: -1
+                }
+            },
+            { new: true }
+        );
+    }
+
+    async increaseSeat(courseId: string) {
+        return CourseModel.findByIdAndUpdate(
+            courseId,
+            {
+                $inc: {
+                    availableSeats: 1
+                }
+            },
+            { new: true }
+        );
+    }
+
+
 }
+export default new CourseRepository()
+

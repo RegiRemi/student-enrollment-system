@@ -1,7 +1,7 @@
 import log  from "../utils/logger";
 import StudentModel from "../model/student";
 
-export class StudentRepository {
+class StudentRepository {
 
     async findByUserId(userId:string){
         return await StudentModel.findOne({userId}).populate("userId");
@@ -16,4 +16,5 @@ export class StudentRepository {
     }
 }
 
+export default new StudentRepository()
 
