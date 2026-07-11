@@ -77,4 +77,4 @@ class AuthValidation {
 
 
 }
-export default AuthValidation
+export default new AuthValidation

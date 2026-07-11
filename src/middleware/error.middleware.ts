@@ -39,14 +39,6 @@ export const errorHandler = (err: ErrorType, req: Request, res: Response, next: 
     return;
   }
 
-  if (err instanceof mongoose.Error.CastError) {
-    res.status(HttpStatus.BAD_REQUEST).json({
-      success: false,
-      statusCode: HttpStatus.BAD_REQUEST,
-      message: "Invalid ID format",
-    });
-  }
-
   res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
     success: false,
     statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
