@@ -7,6 +7,7 @@ import { notFoundHandler } from "./middleware/notFound.middleware";
 import authRoutes from './routes/auth.route'
 import studentRoutes from './routes/student.route'
 import lecturerRoutes from "./routes/lecture.route";
+import enrollmentRoutes from "./routes/enrollment.route";
 import courseRouter from "./routes/course.route";
 import { HttpStatus } from "./common/httpStatus";
 import { ApiResponse } from "./utils/apiResponse";
@@ -29,6 +30,7 @@ app.use('/auth', authRoutes)
 app.use('/students', studentRoutes)
 app.use('/lecturers', lecturerRoutes)
 app.use('/courses', courseRouter)
+app.use('/enrollments', enrollmentRoutes)
 
 app.get("/health", (res: Response) => {
     res.status(HttpStatus.OK).json(

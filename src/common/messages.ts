@@ -20,7 +20,8 @@ export const StudentMessages = {
     STUDENT_NOT_FOUND: 'Student not found',
     STUDENT_RETRIEVED_SUCCESS: "Student profile retrieved successfully",
     STUDENT_DETAILS_MISSING: "Student details missing",
-    STUDENT_RETRIEVED: "Students retrieved successfully"
+    STUDENT_RETRIEVED: "Students retrieved successfully",
+    STUDENT_COURSE_RETRIEVED: "Student courses retrieved successfully",
 
 }
 
@@ -36,7 +37,20 @@ export const LeactureMessages = {
 export const CourseMessage = {
     COURSE_ALREADY_EXIT: "Course already exists",
     COURSE_NOT_FOUND: "Course not found",
+    COURSES_NOT_FOUND: "NO any courses registered",
     COURSE_CREATED: "Course created",
     COURSE_RETRIEVED: "Courses retrieved",
-    COURSE_DELETED: "Course deleted successfully"
+    COURSE_DELETED: "Course deleted successfully",
+    COURSE_WITHDRAWAL: "Course withdrawal successful",
+  
+}
+
+export const EntrollmentMessage = {
+    COURSE_ALREADY_ENTROlLED: "Already enrolled in this course",
+    ENTROLLMENT_CLOSED: "Enrollment is closed",
+    NO_AVAILABLE_SEAT: "No available seats",
+    CANT_ENTROLL_ANOTHER_DEPARMENT: "You cannot enroll in another department course",
+    ENTROLLMENT_NOT_FOUND: "Enrollment not found",
+    ENTROLLMENT_SUCCESS: "Student enrolled successfully",
+    COURSE_NOT_ENTROLLED: "Not entroll the any courses"
 }

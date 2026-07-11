@@ -1,11 +1,10 @@
-import { CourseRepository } from "../reporsitory/course.repository";
+import CourseRepository from "../reporsitory/course.repository";
 import LecturerRepository from "../reporsitory/lecture.reporsitory";
 import { ApiError } from "../utils/apiError";
 import { HttpStatus } from "../common/httpStatus";
 import { LeactureMessages, CourseMessage } from "../common/messages";
 
 
-const courseRepository = new CourseRepository();
 
 class CourseService {
 
@@ -16,12 +15,12 @@ class CourseService {
             throw new ApiError(HttpStatus.NOT_FOUND, LeactureMessages.LECTURE_NOT_FOUND);
         }
 
-        const existingCourse = await courseRepository.findByCode(data.courseCode);
+        const existingCourse = await CourseRepository.findByCode(data.courseCode);
         if (existingCourse) {
             throw new ApiError(HttpStatus.CONFLICT, CourseMessage.COURSE_ALREADY_EXIT);
         }
 
-        return courseRepository.create({
+        return CourseRepository.create({
             ...data,
             availableSeats: data.capacity,
             lecturerId: lecturer._id
@@ -30,11 +29,11 @@ class CourseService {
 
     async getCourses(page: number, limit: number) {
         const skip = (page - 1) * limit;
-        return courseRepository.findAll(skip, limit);
+        return CourseRepository.findAll(skip, limit);
     }
 
     async getCourse(id: string) {
-        const course = await courseRepository.findById(id);
+        const course = await CourseRepository.findById(id);
         if (!course) {
             throw new ApiError(HttpStatus.NOT_FOUND, CourseMessage.COURSE_NOT_FOUND);
         }
@@ -42,15 +41,15 @@ class CourseService {
     }
 
     async updateCourse(id: string, data: any) {
-        const course = await courseRepository.update(id, data);
+        const course = await CourseRepository.update(id, data);
         if (!course) {
-            throw new ApiError(HttpStatus.NOT_FOUND, CourseMessage.COURSE_NOT_FOUND );
+            throw new ApiError(HttpStatus.NOT_FOUND, CourseMessage.COURSE_NOT_FOUND);
         }
         return course;
     }
 
     async deleteCourse(id: string) {
-        const course = await courseRepository.delete(id);
+        const course = await CourseRepository.delete(id);
         if (!course) {
             throw new ApiError(HttpStatus.NOT_FOUND, CourseMessage.COURSE_NOT_FOUND);
         }
