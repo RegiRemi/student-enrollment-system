@@ -43,7 +43,6 @@ class EnrollmentService {
         return enrollment;
     }
 
-
     async withdraw(userId: string, courseId: string) {
 
         const student = await StudentRepository.findByUserId(userId);
@@ -51,14 +50,16 @@ class EnrollmentService {
             throw new ApiError(HttpStatus.NOT_FOUND, StudentMessages.STUDENT_NOT_FOUND);
         }
 
-        const enrollment = await EnrollmentRepository.delete(student._id.toString(), courseId);
+        const enrollment = await EnrollmentRepository.findEnrollment(student._id.toString(), courseId);
+
         if (!enrollment) {
             throw new ApiError(HttpStatus.NOT_FOUND, EntrollmentMessage.ENTROLLMENT_NOT_FOUND);
         }
 
+        await EnrollmentRepository.delete(student._id.toString(),courseId);
         await CourseRepository.increaseSeat(courseId);
-        return enrollment;
 
+        return enrollment;
     }
 
     async getStudentCourses(userId: string) {
