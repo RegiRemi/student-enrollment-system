@@ -50,7 +50,8 @@
     "target": "esnext",
 
     "types": [
-      "node"
+      "node",
+      "jest"
     ],
 
     "sourceMap": true,
@@ -72,12 +73,13 @@
   },
 
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "test/**/*.ts"
   ],
 
-  "exclude": [
-    "node_modules",
-    "test",
-    "**/*.test.ts"
-  ]
+  // "exclude": [
+  //   "node_modules",
+  //   "test",
+  //   "**/*.test.ts"
+  // ]
 }

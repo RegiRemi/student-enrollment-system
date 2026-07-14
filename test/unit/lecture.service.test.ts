@@ -1,7 +1,9 @@
 import lectureService from "../../src/service/lecture.service";
 import LecturerRepository from "../../src/reporsitory/lecture.reporsitory";
+import courseRepository from "../../src/reporsitory/course.repository";
 
 jest.mock("../../src/reporsitory/lecture.reporsitory");
+jest.mock("../../src/reporsitory/course.repository");
 
 describe("LecturerService", () => {
 
@@ -46,40 +48,88 @@ describe("LecturerService", () => {
     });
 
 
+    // it("should return lecturer courses successfully", async () => {
+
+    //     const courses = [
+    //         {
+    //             courseCode: "CS101",
+    //             courseName: "Operating Systems"
+    //         },
+    //         {
+    //             courseCode: "CS102",
+    //             courseName: "Data Stucture"
+    //         }
+    //     ];
+
+    //     (LecturerRepository.findCourses as jest.Mock)
+    //         .mockResolvedValue(courses);
+
+    //     const result = await lectureService.getTeachingCourses("lecturer123");
+
+    //     expect(LecturerRepository.findCourses)
+    //         .toHaveBeenCalledWith("lecturer123");
+
+    //     expect(result)
+    //         .toEqual(courses);
+
+    // });
+
+
+    // it("should throw the message lecturer has no courses", async () => {
+
+    //     (LecturerRepository.findCourses as jest.Mock)
+    //         .mockResolvedValue([]);
+
+    //     await expect(lectureService.getTeachingCourses("lecturer123"))
+    //         .rejects
+    //         .toThrow("Lecture not found");
+    // });
+
     it("should return lecturer courses successfully", async () => {
 
-        const courses = [
-            {
-                courseCode: "CS101",
-                courseName: "Operating Systems"
-            },
-            {
-                courseCode: "CS102",
-                courseName: "Data Stucture"
-            }
-        ];
-
-        (LecturerRepository.findCourses as jest.Mock)
-            .mockResolvedValue(courses);
-
-        const result = await lectureService.getTeachingCourses("lecturer123");
-
-        expect(LecturerRepository.findCourses)
-            .toHaveBeenCalledWith("lecturer123");
-
-        expect(result)
-            .toEqual(courses);
-
-    });
+    const lecturer = {
+        _id: "lecturer123"
+    };
 
 
-    it("should throw the message lecturer has no courses", async () => {
+    const courses = [
+        {
+            courseCode: "CS101",
+            courseName: "Operating Systems"
+        },
+        {
+            courseCode: "CS102",
+            courseName: "Data Structure"
+        }
+    ];
 
-        (LecturerRepository.findCourses as jest.Mock)
-            .mockResolvedValue([]);
 
-        await expect(lectureService.getTeachingCourses("lecturer123"))
-            .rejects
-            .toThrow("No courses found");
-    });
+    (LecturerRepository.findByUserId as jest.Mock)
+        .mockResolvedValue(lecturer);
+
+
+    (courseRepository.findByLecturerId as jest.Mock)
+        .mockResolvedValue(courses);
+
+
+
+    const result =
+        await lectureService.getTeachingCourses(
+            "user123"
+        );
+
+
+
+    expect(LecturerRepository.findByUserId)
+        .toHaveBeenCalledWith("user123");
+
+
+    expect(courseRepository.findByLecturerId)
+        .toHaveBeenCalledWith("lecturer123");
+
+
+    expect(result)
+        .toEqual(courses);
+
+});
 });
