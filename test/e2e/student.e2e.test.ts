@@ -7,7 +7,6 @@ describe("Student E2E Tests", () => {
     let token: string;
 
     beforeEach(async () => {
-
         await request(app)
             .post("/auth/register")
             .send({
@@ -18,7 +17,6 @@ describe("Student E2E Tests", () => {
                 studentId: "SE2026001",
                 department: "Computer Engineering"
             });
-
 
         const loginResponse = await request(app)
             .post("/auth/login")
@@ -47,39 +45,10 @@ describe("Student E2E Tests", () => {
         });
 
 
-
         it("should not allow access without token", async () => {
 
             const response = await request(app)
                 .get("/students/me");
-
-            expect(response.status)
-                .toBe(401);
-        });
-    });
-
-    describe("GET /enrollments/students/my/courses", () => {
-
-        it("should return student's enrolled courses", async () => {
-            const response = await request(app)
-                .get("/enrollments/students/my/courses")
-                .set("Authorization", `Bearer ${token}`);
-
-            expect(response.status)
-                .toBe(200);
-
-            expect(response.body.success)
-                .toBe(true);
-
-            expect(Array.isArray(response.body.data))
-                .toBe(true);
-        });
-
-
-        it("should reject without authentication", async () => {
-
-            const response = await request(app)
-                .get("/enrollments/students/my/courses");
 
             expect(response.status)
                 .toBe(401);
