@@ -1,8 +1,8 @@
-/** @type {import('jest').Config} */
-
 const { createDefaultPreset } = require("ts-jest");
 
-const tsJestPreset = createDefaultPreset();
+const tsJestPreset = createDefaultPreset({
+  tsconfig: "tsconfig.test.json"
+});
 
 module.exports = {
   testEnvironment: "node",
@@ -10,7 +10,6 @@ module.exports = {
   transform: {
     ...tsJestPreset.transform,
   },
-
 
   testMatch: [
     "**/*.test.ts"
