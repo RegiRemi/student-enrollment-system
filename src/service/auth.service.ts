@@ -48,7 +48,6 @@ export class AuthService {
 
 
         }
-        log.info({ message: AuthMessages.REGISTER_SUCCESS, userId: user._id });
         const token = generateToken(user);
 
         return { user, token };
@@ -70,11 +69,6 @@ export class AuthService {
         }
 
         const token = generateToken(user);
-
-        log.info({
-            message: AuthMessages.LOGIN_SUCCESS, userId: user._id
-        });
-
         return { user, token };
     };
 }

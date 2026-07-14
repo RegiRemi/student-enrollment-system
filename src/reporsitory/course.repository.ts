@@ -2,7 +2,6 @@ import CourseModel from "../model/course";
 
 class CourseRepository {
 
-
     async create(data: any) {
         return CourseModel.create(data);
     }
