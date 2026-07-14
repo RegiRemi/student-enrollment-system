@@ -41,7 +41,6 @@ describe("Auth API E2E",()=>{
             password:"student123"
         });
 
-
         expect(response.statusCode).toBe(200);
         expect(response.body.data.token).toBeDefined();
 

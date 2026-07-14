@@ -12,9 +12,6 @@ describe("Enrollment E2E Tests", () => {
 
     beforeEach(async () => {
 
-
-        // Create Lecturer
-
         await request(app)
             .post("/auth/register")
             .send({
@@ -36,145 +33,89 @@ describe("Enrollment E2E Tests", () => {
                 });
 
 
-        lecturerToken =
-            lecturerLogin.body.data.token;
+        lecturerToken = lecturerLogin.body.data.token;
 
+        const course = await request(app)
+            .post("/courses")
+            .set("Authorization", `Bearer ${lecturerToken}`)
+            .send({
+                courseCode: "CS101",
+                courseName: "Database Systems",
+                department: "Computer Engineering",
+                capacity: 1
+            });
 
-
-        // Create Course
-
-        const course =
-            await request(app)
-                .post("/courses")
-                .set(
-                    "Authorization",
-                    `Bearer ${lecturerToken}`
-                )
-                .send({
-
-                    courseCode: "CS101",
-                    courseName: "Database Systems",
-                    department: "Computer Engineering",
-                    capacity: 1
-
-                });
-
-
-        courseId =
-            course.body.data._id;
-
-
-
-
-        // Create Student 1
+        courseId = course.body.data._id;
 
         await request(app)
             .post("/auth/register")
             .send({
-
-                name:"Kamal",
-                email:"kamal@gmail.com",
-                password:"123456",
-                role:"Student",
-                studentId:"SE001",
-                department:"Computer Engineering"
+                name: "Kamal",
+                email: "kamal@gmail.com",
+                password: "123456",
+                role: "Student",
+                studentId: "SE001",
+                department: "Computer Engineering"
 
             });
-
-
 
         const studentLogin =
             await request(app)
                 .post("/auth/login")
                 .send({
-
-                    email:"kamal@gmail.com",
-                    password:"123456"
-
+                    email: "kamal@gmail.com",
+                    password: "123456"
                 });
 
-
-
-        studentToken =
-            studentLogin.body.data.token;
-
-
-
-        // Create Student 2
+        studentToken = studentLogin.body.data.token;
 
         await request(app)
             .post("/auth/register")
             .send({
-
-                name:"Nimal",
-                email:"nimal@gmail.com",
-                password:"123456",
-                role:"Student",
-                studentId:"SE002",
-                department:"Computer Engineering"
-
+                name: "Nimal",
+                email: "nimal@gmail.com",
+                password: "123456",
+                role: "Student",
+                studentId: "SE002",
+                department: "Computer Engineering"
             });
 
 
+        const studentLogin2 = await request(app)
+            .post("/auth/login")
+            .send({
 
-        const studentLogin2 =
-            await request(app)
-                .post("/auth/login")
-                .send({
+                email: "nimal@gmail.com",
+                password: "123456"
 
-                    email:"nimal@gmail.com",
-                    password:"123456"
+            });
 
-                });
-
-
-
-        studentToken2 =
-            studentLogin2.body.data.token;
-
-
+        studentToken2 = studentLogin2.body.data.token;
     });
 
 
 
-    describe("POST /enrollments",()=>{
+    describe("POST /enrollments", () => {
 
-
-        it("should enroll student successfully", async()=>{
-
-
-            const response =
-                await request(app)
-                    .post("/enrollments")
-                    .set(
-                        "Authorization",
-                        `Bearer ${studentToken}`
-                    )
-                    .send({
-
-                        courseId
-
-                    });
-
-
+        it("should enroll student successfully", async () => {
+            const response = await request(app)
+                .post("/enrollments")
+                .set(
+                    "Authorization",
+                    `Bearer ${studentToken}`
+                )
+                .send({
+                    courseId
+                });
 
             expect(response.status)
                 .toBe(201);
 
-
-
             expect(response.body.success)
                 .toBe(true);
-
-
         });
 
-
-
-
-        it("should prevent duplicate enrollment", async()=>{
-
-
+        it("should prevent duplicate enrollment", async () => {
             await request(app)
                 .post("/enrollments")
                 .set(
@@ -185,35 +126,21 @@ describe("Enrollment E2E Tests", () => {
                     courseId
                 });
 
-
-
-            const response =
-                await request(app)
-                    .post("/enrollments")
-                    .set(
-                        "Authorization",
-                        `Bearer ${studentToken}`
-                    )
-                    .send({
-                        courseId
-                    });
-
-
+            const response = await request(app)
+                .post("/enrollments")
+                .set(
+                    "Authorization",
+                    `Bearer ${studentToken}`
+                )
+                .send({
+                    courseId
+                });
 
             expect(response.status)
                 .toBe(409);
-
-
-
         });
 
-
-
-
-        it("should reject enrollment when course capacity is full", async()=>{
-
-
-            // First student enroll
+        it("should reject enrollment when course capacity is full", async () => {
 
             await request(app)
                 .post("/enrollments")
@@ -224,10 +151,6 @@ describe("Enrollment E2E Tests", () => {
                 .send({
                     courseId
                 });
-
-
-
-            // Second student tries
 
             const response =
                 await request(app)
@@ -240,51 +163,30 @@ describe("Enrollment E2E Tests", () => {
                         courseId
                     });
 
-
-
             expect(response.status)
                 .toBe(400);
 
-
-
         });
 
-
-
-
-        it("should reject enrollment without token", async()=>{
-
+        it("should reject enrollment without token", async () => {
 
             const response =
                 await request(app)
                     .post("/enrollments")
                     .send({
-
                         courseId
-
                     });
-
-
 
             expect(response.status)
                 .toBe(401);
 
-
         });
-
-
     });
 
 
+    describe("GET /enrollments/students/my/courses", () => {
 
-
-
-    describe("GET /enrollments/students/my/courses",()=>{
-
-
-        it("should return student enrolled courses",async()=>{
-
-
+        it("should return student enrolled courses", async () => {
             await request(app)
                 .post("/enrollments")
                 .set(
@@ -295,45 +197,22 @@ describe("Enrollment E2E Tests", () => {
                     courseId
                 });
 
-
-
-            const response =
-                await request(app)
-                    .get("/enrollments/students/my/courses")
-                    .set(
-                        "Authorization",
-                        `Bearer ${studentToken}`
-                    );
-
-
-
+            const response = await request(app)
+                .get("/enrollments/students/my/courses")
+                .set(
+                    "Authorization",
+                    `Bearer ${studentToken}`
+                );
             expect(response.status)
                 .toBe(200);
 
-
-
-            expect(
-                Array.isArray(response.body.data)
-            )
-            .toBe(true);
-
-
-
+            expect(Array.isArray(response.body.data))
+                .toBe(true);
         });
-
-
-
     });
 
-
-
-
-    describe("GET /enrollments/lecturers/:courseId/students",()=>{
-
-
-        it("should return students enrolled in course",async()=>{
-
-
+    describe("GET /enrollments/lecturers/:courseId/students", () => {
+        it("should return students enrolled in course", async () => {
             await request(app)
                 .post("/enrollments")
                 .set(
@@ -344,36 +223,19 @@ describe("Enrollment E2E Tests", () => {
                     courseId
                 });
 
-
-
-            const response =
-                await request(app)
-                    .get(`/enrollments/lecturers/${courseId}/students`)
-                    .set(
-                        "Authorization",
-                        `Bearer ${lecturerToken}`
-                    );
-
-
+            const response = await request(app)
+                .get(`/enrollments/lecturers/${courseId}/students`)
+                .set(
+                    "Authorization",
+                    `Bearer ${lecturerToken}`
+                );
 
             expect(response.status)
                 .toBe(200);
 
 
-
-            expect(
-                Array.isArray(response.body.data)
-            )
-            .toBe(true);
-
-
-
+            expect(Array.isArray(response.body.data))
+                .toBe(true);
         });
-
-
-
     });
-
-
-
 });
