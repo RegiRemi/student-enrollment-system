@@ -26,5 +26,8 @@ module.exports = {
   coveragePathIgnorePatterns: [
     "/node_modules/",
     "/dist/"
-  ]
+  ],
+  setupFilesAfterEnv: [
+    "./test/e2e/setup.ts"
+  ],
 };

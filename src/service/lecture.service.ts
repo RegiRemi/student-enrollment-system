@@ -2,6 +2,7 @@ import lecturerRepository from "../reporsitory/lecture.reporsitory";
 import { ApiError } from "../utils/apiError";
 import { HttpStatus } from "../common/httpStatus";
 import { LeactureMessages } from "../common/messages";
+import courseRepository from "../reporsitory/course.repository";
 
 
 class LecturerService {
@@ -14,12 +15,18 @@ class LecturerService {
         return lecturer;
     }
 
-    async getTeachingCourses(userId: string){
-        const course = await lecturerRepository.findCourses(userId);
-        if(course.length <= 0){
-             throw new ApiError(HttpStatus.NOT_FOUND, LeactureMessages.LECTURE_NO_COURSES);
+
+    async getTeachingCourses(userId: string) {
+        const lecturer = await lecturerRepository.findByUserId(userId);
+        if (!lecturer) {
+            throw new ApiError(HttpStatus.NOT_FOUND, LeactureMessages.LECTURE_NOT_FOUND);
         }
-        return course;
+        const courses = await courseRepository.findByLecturerId(lecturer._id.toString());
+        if (!courses.length) {
+            throw new ApiError(  HttpStatus.NOT_FOUND, "No courses found for lecturer");
+        }
+        return courses;
     }
 }
+
 export default new LecturerService();
