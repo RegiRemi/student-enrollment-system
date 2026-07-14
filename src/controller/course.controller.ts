@@ -27,7 +27,7 @@ export const getCourses = async (req: Request, res: Response, next: NextFunction
         const courses = await courseService.getCourses(page, limit);
         if (courses.length <= 0) {
             res.status(HttpStatus.OK).json(
-                new ApiResponse(true, HttpStatus.OK, CourseMessage.COURSE_ALREADY_EXIT));
+                new ApiResponse(true, HttpStatus.OK, CourseMessage.COURSES_NOT_FOUND));
         }
         res.status(HttpStatus.OK).json(
             new ApiResponse(true, HttpStatus.OK, CourseMessage.COURSE_RETRIEVED, courses));

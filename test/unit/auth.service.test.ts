@@ -1,3 +1,4 @@
+
 import bcrypt from "bcrypt";
 import { AuthService } from "../../src/service/auth.service";
 import UserModel from "../../src/model/user";

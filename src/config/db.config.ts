@@ -4,7 +4,7 @@ import log from '../utils/logger'
 
 export const connectDatabase = async (): Promise<void> => {
     try {
-        await mongoose.connect(env.MONGO_URI);
+        await mongoose.connect(env.MONGO_URI!);
         log.info("MongoDB Connected Successfully");
 
     } catch (error) {

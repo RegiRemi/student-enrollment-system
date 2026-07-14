@@ -4,14 +4,11 @@ import { UserDocument } from "../common/user";
 import { env } from '../config/env.config';
 import { ApiError } from './apiError';
 import { HttpStatus } from '../common/httpStatus';
+import { AuthMessages } from '../common/messages';
 
 export const generateToken = (user: UserDocument) => {
     if (!user) {
-        log.warn("Can't generate token. User not found");
-        throw new ApiError(
-            HttpStatus.NOT_FOUND,
-            "User not found"
-        );
+        throw new ApiError(  HttpStatus.NOT_FOUND, AuthMessages.USER_NOT_FOUND);
     }
     return jwt.sign(
         { id: user._id, role: user.role },

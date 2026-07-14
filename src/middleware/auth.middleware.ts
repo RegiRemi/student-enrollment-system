@@ -3,7 +3,6 @@ import { NextFunction, Request, Response } from 'express';
 import { HttpStatus } from '../common/httpStatus';
 import { ApiError } from '../utils/apiError';
 import { env} from '../config/env.config'
-import { AuthRequest } from '../types/authRequest';
 
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
