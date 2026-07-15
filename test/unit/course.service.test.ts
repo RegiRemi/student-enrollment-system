@@ -91,8 +91,8 @@ describe("CourseService", () => {
                     capacity: 50
                 }
             )
-        )
-            .rejects.toThrow();
+        ).rejects
+            .toThrow("Course already exists");
     });
 
     it("should return paginated courses", async () => {
@@ -136,7 +136,7 @@ describe("CourseService", () => {
 
         await expect(courseService.getCourse("wrong-id"))
             .rejects
-            .toThrow();
+            .toThrow("Course not found");
     });
 
     it("should update course successfully", async () => {

@@ -160,7 +160,7 @@ describe("AuthService",()=>{
             })
         )
         .rejects
-        .toThrow();
+        .toThrow("Student details missing");
     });
 
 

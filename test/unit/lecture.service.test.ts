@@ -48,88 +48,32 @@ describe("LecturerService", () => {
     });
 
 
-    // it("should return lecturer courses successfully", async () => {
-
-    //     const courses = [
-    //         {
-    //             courseCode: "CS101",
-    //             courseName: "Operating Systems"
-    //         },
-    //         {
-    //             courseCode: "CS102",
-    //             courseName: "Data Stucture"
-    //         }
-    //     ];
-
-    //     (LecturerRepository.findCourses as jest.Mock)
-    //         .mockResolvedValue(courses);
-
-    //     const result = await lectureService.getTeachingCourses("lecturer123");
-
-    //     expect(LecturerRepository.findCourses)
-    //         .toHaveBeenCalledWith("lecturer123");
-
-    //     expect(result)
-    //         .toEqual(courses);
-
-    // });
-
-
-    // it("should throw the message lecturer has no courses", async () => {
-
-    //     (LecturerRepository.findCourses as jest.Mock)
-    //         .mockResolvedValue([]);
-
-    //     await expect(lectureService.getTeachingCourses("lecturer123"))
-    //         .rejects
-    //         .toThrow("Lecture not found");
-    // });
-
     it("should return lecturer courses successfully", async () => {
 
-    const lecturer = {
-        _id: "lecturer123"
-    };
+        const lecturer = {
+            _id: "lecturer123"
+        };
 
+        const courses = [
+            { courseCode: "CS101", courseName: "Operating Systems" },
+            { courseCode: "CS102", courseName: "Data Structure" }
+        ];
 
-    const courses = [
-        {
-            courseCode: "CS101",
-            courseName: "Operating Systems"
-        },
-        {
-            courseCode: "CS102",
-            courseName: "Data Structure"
-        }
-    ];
+        (LecturerRepository.findByUserId as jest.Mock)
+            .mockResolvedValue(lecturer);
 
+        (courseRepository.findByLecturerId as jest.Mock)
+            .mockResolvedValue(courses);
 
-    (LecturerRepository.findByUserId as jest.Mock)
-        .mockResolvedValue(lecturer);
+        const result = await lectureService.getTeachingCourses("user123");
 
+        expect(LecturerRepository.findByUserId)
+            .toHaveBeenCalledWith("user123");
 
-    (courseRepository.findByLecturerId as jest.Mock)
-        .mockResolvedValue(courses);
+        expect(courseRepository.findByLecturerId)
+            .toHaveBeenCalledWith("lecturer123");
 
-
-
-    const result =
-        await lectureService.getTeachingCourses(
-            "user123"
-        );
-
-
-
-    expect(LecturerRepository.findByUserId)
-        .toHaveBeenCalledWith("user123");
-
-
-    expect(courseRepository.findByLecturerId)
-        .toHaveBeenCalledWith("lecturer123");
-
-
-    expect(result)
-        .toEqual(courses);
-
-});
+        expect(result)
+            .toEqual(courses);
+    });
 });
