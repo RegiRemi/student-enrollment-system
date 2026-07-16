@@ -31,18 +31,28 @@ class CourseRepository {
     }
 
 
-    async decreaseSeat(courseId: string) {
-        return CourseModel.findByIdAndUpdate(courseId,
+    async decreaseSeat(courseId: string, session: any) {
+
+        return CourseModel.findOneAndUpdate(
+            {
+                _id: courseId,
+                availableSeats: {
+                    $gt: 0
+                }
+            },
             {
                 $inc: {
                     availableSeats: -1
                 }
             },
-            { new: true }
+            {
+                new: true,
+                session
+            }
         );
     }
 
-    async increaseSeat(courseId: string) {
+    async increaseSeat(courseId: string, session:any) {
         return CourseModel.findByIdAndUpdate(
             courseId,
             {
@@ -50,10 +60,9 @@ class CourseRepository {
                     availableSeats: 1
                 }
             },
-            { new: true }
+            { new: true, session }
         );
     }
-
 
 }
 export default new CourseRepository()

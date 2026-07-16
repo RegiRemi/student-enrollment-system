@@ -94,7 +94,6 @@ describe("Enrollment E2E Tests", () => {
     });
 
 
-
     describe("POST /enrollments", () => {
 
         it("should enroll student successfully", async () => {
