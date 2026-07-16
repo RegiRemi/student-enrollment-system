@@ -7,12 +7,12 @@ export class EnrollmentRepository {
         return EnrollmentModel.findOne({ studentId, courseId });
     }
 
-    async create(data: any) {
-        return EnrollmentModel.create(data);
+    async create(data: any, session: any) {
+        return EnrollmentModel.create([data], { session });
     }
 
-    async delete(studentId: string, courseId: string) {
-        return EnrollmentModel.findOneAndDelete({ studentId, courseId });
+    async delete(studentId: string, courseId: string,  session:any) {
+        return EnrollmentModel.findOneAndDelete({ studentId, courseId }, {session});
     }
 
     async findStudentCourses(studentId: string) {

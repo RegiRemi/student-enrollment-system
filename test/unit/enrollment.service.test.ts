@@ -13,6 +13,38 @@ describe("EnrollmentService", () => {
         jest.clearAllMocks();
     });
 
+    // it("should enroll student successfully", async () => {
+
+    //     (StudentRepository.findByUserId as jest.Mock)
+    //         .mockResolvedValue({
+    //             _id: "student123",
+    //             department: "Computer Engineering"
+    //         });
+
+    //     (CourseRepository.findById as jest.Mock)
+    //         .mockResolvedValue({
+    //             _id: "course123",
+    //             department: "Computer Engineering",
+    //             availableSeats: 20,
+    //             isEnrollmentOpen: true
+    //         });
+
+    //     (EnrollmentRepository.findEnrollment as jest.Mock)
+    //         .mockResolvedValue(null);
+
+    //     (EnrollmentRepository.create as jest.Mock)
+    //         .mockResolvedValue({
+    //             studentId: "student123",
+    //             courseId: "course123"
+    //         });
+
+    //     const result = await enrollmentService.enroll("user123",
+    //         "course123"
+    //     );
+
+    //     expect(result).toBeDefined();
+    // });
+
     it("should enroll student successfully", async () => {
 
         (StudentRepository.findByUserId as jest.Mock)
@@ -32,17 +64,24 @@ describe("EnrollmentService", () => {
         (EnrollmentRepository.findEnrollment as jest.Mock)
             .mockResolvedValue(null);
 
+        (CourseRepository.decreaseSeat as jest.Mock)
+            .mockResolvedValue({
+                availableSeats: 19
+            });
+
         (EnrollmentRepository.create as jest.Mock)
             .mockResolvedValue({
                 studentId: "student123",
                 courseId: "course123"
             });
 
-        const result = await enrollmentService.enroll("user123",
-            "course123"
-        );
+        const result = await enrollmentService.enroll("user123", "course123");
 
-        expect(result).toBeDefined();
+        expect(result)
+            .toBeDefined();
+
+        expect(CourseRepository.decreaseSeat)
+            .toHaveBeenCalledWith("course123", expect.any(Object));
     });
 
 
@@ -111,6 +150,7 @@ describe("EnrollmentService", () => {
 
         (CourseRepository.findById as jest.Mock)
             .mockResolvedValue({
+                department: "Computer Engineering",
                 availableSeats: 0,
                 isEnrollmentOpen: true
             });
@@ -118,8 +158,10 @@ describe("EnrollmentService", () => {
         (EnrollmentRepository.findEnrollment as jest.Mock)
             .mockResolvedValue(null);
 
-        await expect(
+        (CourseRepository.decreaseSeat as jest.Mock)
+            .mockResolvedValue(null);
 
+        await expect(
             enrollmentService.enroll(
                 "user123",
                 "course123"
@@ -144,14 +186,15 @@ describe("EnrollmentService", () => {
         (CourseRepository.increaseSeat as jest.Mock)
             .mockResolvedValue(true);
 
+        (CourseRepository.increaseSeat as jest.Mock)
+            .mockResolvedValue({ availableSeats: 10 });
+
         const result = await enrollmentService.withdraw("user123", "course123");
 
         expect(result).toEqual({ _id: "enrollment123", courseId: "course123" });
 
-
-        expect(
-            CourseRepository.increaseSeat
-        ).toHaveBeenCalledWith("course123");
+        expect(CourseRepository.increaseSeat
+        ).toHaveBeenCalledWith("course123", expect.any(Object));
 
     });
 

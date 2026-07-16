@@ -17,6 +17,7 @@ services:
     container_name: student-entrollment-mongodb
     ports:
       - "27017:27017"
+    command: ["mongod", "--replSet", "rs0"]
     volumes:
       - mongo_data:/data/db
 
