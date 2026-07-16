@@ -3,6 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { HttpStatus } from '../common/httpStatus';
 import { ApiError } from '../utils/apiError';
 import { env} from '../config/env.config'
+import { AuthMessages } from '../common/messages';
 
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
@@ -10,7 +11,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        throw new ApiError(HttpStatus.UNAUTHORIZED, "Access denied. No token provided");
+        throw new ApiError(HttpStatus.UNAUTHORIZED, AuthMessages.ACESS_DENIED);
     }
     const token   = authHeader.split(' ')[1];
 
@@ -19,7 +20,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
         (req as any).user  = decoded 
         next();
     } catch (error) {
-        throw new ApiError(HttpStatus.UNAUTHORIZED, "Invalid or expired token.");
+        throw new ApiError(HttpStatus.UNAUTHORIZED, AuthMessages.INVALID_TOKEN);
     }
 };
 

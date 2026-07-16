@@ -5,8 +5,9 @@ export const AuthMessages = {
     INVALID_CREDENTIALS: "Invalid credentials",
     EMAIL_ALREADY_EXISTS: "Email already registered",
     NOT_AUTHORIZED: "You are not authorized to access this resource",
-    AUTHENDICATION_REQUIED: "Authentication required"
-
+    AUTHENDICATION_REQUIED: "Authentication required",
+    INVALID_TOKEN: "Invalid or expired token.",
+    ACESS_DENIED: "Access denied. No token provided"
 }
 
 export const CommonMessages = {

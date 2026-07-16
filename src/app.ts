@@ -10,19 +10,14 @@ import enrollmentRoutes from "./routes/enrollment.route";
 import courseRouter from "./routes/course.route";
 import { HttpStatus } from "./common/httpStatus";
 import { ApiResponse } from "./utils/apiResponse";
-import { messageHelper } from "./common/message.helper";
 import { CommonMessages } from "./common/messages";
 
-
-
 const app: Express = express();
-const helper = new messageHelper()
 
 app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 
 app.use('/auth', authRoutes)
 app.use('/students', studentRoutes)
