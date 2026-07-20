@@ -15,11 +15,3 @@ export const connectDatabase = async (): Promise<void> => {
         throw new Error("Unknown database connection error");
     }
 };
-
-
-
-//djgsabhdb
-//wehrfgqwyhd
-
-
-//gdsh /
